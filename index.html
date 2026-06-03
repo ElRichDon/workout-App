@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080806">
+  <title>Richard Roadmap V5</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Roadmap V5</h1>
+        <p>Body. Mind. Discipline. Network+.</p>
+      </div>
+    </div>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </header>
+
+  <section class="dashboard">
+    <article class="card avatar-card">
+      <div class="avatar-wrap">
+        <img id="avatar" src="assets/avatar_hefty.jpg" alt="avatar">
+      </div>
+      <div class="avatar-info">
+        <p class="label">Current Weight Form</p>
+        <h2 id="formName">Hefty</h2>
+        <p id="formSub" class="muted">185+ lbs. Starting point.</p>
+        <div class="chips">
+          <span id="levelChip">Level 1</span>
+          <span id="rankChip">E Rank</span>
+          <span id="titleChip">Recruit</span>
+        </div>
+        <div class="bar"><i id="levelBar"></i></div>
+        <small><span id="levelXp">0</span>/1000 XP to next level</small>
+      </div>
+    </article>
+
+    <article class="card weight-card">
+      <p class="label">Weight Tracker</p>
+      <h2><span id="weightNow">185</span> lbs</h2>
+      <p class="muted">Goal: 165 lbs. Weight controls avatar form.</p>
+      <div class="weight-inputs">
+        <input id="weightInput" type="number" step="0.1" placeholder="Enter weight">
+        <button id="saveWeight" class="gold">Save</button>
+      </div>
+      <div class="bar green"><i id="weightBar"></i></div>
+      <small><span id="weightLost">0</span> lbs lost toward goal</small>
+    </article>
+
+    <article class="card discipline-card">
+      <p class="label">75-Day Discipline</p>
+      <h2>Day <span id="disciplineDays">0</span>/75</h2>
+      <p class="muted">Not 75 Hard. Your custom discipline board.</p>
+      <div id="heatmap" class="heatmap"></div>
+    </article>
+  </section>
+
+  <section class="card boss-card">
+    <div class="head">
+      <div>
+        <p class="label">Network+ Boss</p>
+        <h2>50,000 HP Monster</h2>
+      </div>
+      <span id="bossHp" class="pill red">50,000 HP</span>
+    </div>
+    <div class="monster">
+      <div class="monster-face">N10+</div>
+      <div>
+        <p class="muted">Built around your plan: roughly 1 Dion section per hour, then practice/review after every section.</p>
+        <div class="bar danger"><i id="bossBar"></i></div>
+      </div>
+    </div>
+    <div class="boss-actions">
+      <button id="sectionBtn">Complete Dion Section <b>-1,000 HP · +150 Study XP</b></button>
+      <button id="practiceBtn">Practice Exam / Review <b>-3,000 HP · +300 Study XP</b></button>
+      <button id="pbqBtn">PBQ / Flashcards <b>-750 HP · +100 Study XP</b></button>
+    </div>
+    <div class="stats-row">
+      <span>Dion Sections: <b id="sectionText">10/28</b></span>
+      <span>Practice/Review: <b id="practiceText">0</b></span>
+      <span>PBQ/Flashcards: <b id="pbqText">0</b></span>
+    </div>
+  </section>
+
+  <section class="quests">
+    <article class="card">
+      <div class="head"><div><p class="label">Run Checklist</p><h2>Morning Run Quest</h2></div><span class="pill">Body XP</span></div>
+      <div id="runTasks" class="tasks"></div>
+    </article>
+
+    <article class="card">
+      <div class="head"><div><p class="label">Workout Checklist</p><h2>Strength Quest</h2></div><span class="pill">Body XP</span></div>
+      <div id="workoutTasks" class="tasks"></div>
+    </article>
+
+    <article class="card">
+      <div class="head"><div><p class="label">Study Checklist</p><h2>Network+ Mind Quest</h2></div><span class="pill purple">Study XP</span></div>
+      <div id="studyTasks" class="tasks"></div>
+    </article>
+  </section>
+
+  <section class="card claim-card">
+    <div class="head">
+      <div>
+        <p class="label">Critical 5</p>
+        <h2>Win the day</h2>
+      </div>
+      <button id="claimDay" class="gold">Claim Day</button>
+    </div>
+    <p class="muted">Complete at least 1 run/steps task, 1 workout task, and 1 study task to claim the day.</p>
+    <div class="critical">
+      <div><b id="runCheck">0</b><span>Run/Steps</span></div>
+      <div><b id="workoutCheck">0</b><span>Workout</span></div>
+      <div><b id="studyCheck">0</b><span>Study</span></div>
+      <div><b id="totalCheck">0</b><span>Total Done</span></div>
+      <div><b id="streak">0</b><span>Streak</span></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <article class="card">
+      <p class="label">Progress Split</p>
+      <h2>Body vs Study XP</h2>
+      <div class="split">
+        <div><strong>Body XP</strong><div class="bar green"><i id="bodyBar"></i></div><small id="bodyXpText">0</small></div>
+        <div><strong>Study XP</strong><div class="bar purplebar"><i id="studyBar"></i></div><small id="studyXpText">0</small></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="label">Avatar Weight Sections</p>
+      <h2>5'8" Weight Map</h2>
+      <div id="weightMap" class="weight-map"></div>
+    </article>
+
+    <article class="card">
+      <p class="label">Achievements</p>
+      <h2>Unlocks</h2>
+      <div id="badges" class="badges"></div>
+    </article>
+  </section>
+
+  <footer>
+    <b>Everybody eats, but everybody works.</b>
+    <span>The app saves automatically on your device.</span>
+  </footer>
+</main>
+
+<nav class="mobile-nav">
+  <a href="#top">⌂</a>
+  <a href="#runTasks">🏃</a>
+  <a href="#workoutTasks">🏋</a>
+  <a href="#studyTasks">📘</a>
+</nav>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
